@@ -24,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   const defaultUser = {
     name: 'Demo User',
     email: 'user@company.com',
+    avatar: undefined,
   };
 
   const currentUser = user || defaultUser;

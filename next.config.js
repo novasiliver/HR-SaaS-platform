@@ -13,10 +13,6 @@ const nextConfig = {
       },
     ],
   },
-  // Disable static optimization for dynamic proxying
-  experimental: {
-    dynamicIO: false,
-  },
 };
 
 module.exports = nextConfig;
