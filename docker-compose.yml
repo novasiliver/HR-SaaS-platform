@@ -1,0 +1,50 @@
+# DEMO FILE - NOT FUNCTIONAL
+# This docker-compose file is for demonstration purposes only.
+
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Demo services (not functional)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    profiles:
+      - demo
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: factorial_demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo_password
+    ports:
+      - "5432:5432"
+    networks:
+      - app-network
+    profiles:
+      - demo
+
+networks:
+  app-network:
+    driver: bridge
+

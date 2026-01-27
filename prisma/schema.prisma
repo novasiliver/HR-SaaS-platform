@@ -1,0 +1,30 @@
+// DEMO FILE - NOT FUNCTIONAL
+// This is a demo Prisma schema for demonstration purposes only.
+// It is not used by the proxy application.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Demo models (not actually used)
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProxyLog {
+  id        String   @id @default(cuid())
+  path      String
+  method    String
+  status    Int
+  timestamp DateTime @default(now())
+}
+

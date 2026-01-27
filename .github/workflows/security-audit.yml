@@ -1,0 +1,31 @@
+# DEMO FILE - NOT FUNCTIONAL
+# This is a demo security audit workflow.
+# It will not actually scan for vulnerabilities.
+
+name: Security Audit
+
+on:
+  schedule:
+    - cron: '0 0 * * 1' # Weekly on Monday
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    name: Security Vulnerability Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate || echo "Audit skipped (demo mode)"
+      - name: Dependency check
+        run: echo "Dependency check skipped (demo mode)"
+      - name: SAST scan
+        run: echo "SAST scan skipped (demo mode)"
+

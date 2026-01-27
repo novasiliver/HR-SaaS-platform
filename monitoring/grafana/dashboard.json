@@ -1,0 +1,44 @@
+{
+  "dashboard": {
+    "title": "Factorial Proxy - Demo Dashboard",
+    "tags": ["demo", "proxy"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Request Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[5m])",
+            "legendFormat": "Requests/sec"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Error Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{status=~\"5..\"}[5m])",
+            "legendFormat": "Errors/sec"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Response Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, http_request_duration_seconds_bucket)",
+            "legendFormat": "95th percentile"
+          }
+        ]
+      }
+    ],
+    "comment": "DEMO FILE - NOT FUNCTIONAL - This is a demo Grafana dashboard configuration."
+  }
+}
+

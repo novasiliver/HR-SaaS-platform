@@ -1,0 +1,22 @@
+# DEMO FILE - NOT FUNCTIONAL
+# This is a demo Dependabot configuration.
+# It will not actually create dependency update PRs.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "demo-team"
+    labels:
+      - "dependencies"
+      - "demo"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+

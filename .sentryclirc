@@ -1,0 +1,14 @@
+# DEMO FILE - NOT FUNCTIONAL
+# This is a demo Sentry configuration.
+# It will not actually send error reports.
+
+[auth]
+token=your-sentry-auth-token-here
+
+[defaults]
+org=your-org
+project=factorial-proxy-demo
+
+[comment]
+DEMO FILE - NOT FUNCTIONAL - This is a demo Sentry CLI configuration.
+

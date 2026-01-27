@@ -1,0 +1,22 @@
+# DEMO FILE - NOT FUNCTIONAL
+# This is a demo Prometheus configuration.
+# It will not actually collect metrics.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'factorial-proxy'
+    static_configs:
+      - targets: ['localhost:3000']
+        labels:
+          environment: 'demo'
+          service: 'proxy'
+
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          environment: 'demo'
+
